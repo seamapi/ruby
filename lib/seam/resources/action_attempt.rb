@@ -411,6 +411,12 @@ module Seam
           # Warnings related to scanning the credential, such as mismatches between the credential data currently encoded on the card and the corresponding data stored on Seam and the access system.
           # @return [Array<Warnings>]
           resource_list_accessor :warnings, Warnings
+          # IDs of the [Access Grants](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant.
+          # @return [Array<String>]
+          attr_accessor :access_grant_ids
+          # IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method.
+          # @return [Array<String>]
+          attr_accessor :access_method_ids
         end
 
         # @return [Error, nil]
@@ -1067,7 +1073,7 @@ module Seam
           # Display name of the access method.
           # @return [String]
           attr_accessor :display_name
-          # Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Awaiting encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
+          # Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Ready for encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
           # @return [String]
           attr_accessor :display_status
           # URL of the Instant Key for mobile key access methods.
