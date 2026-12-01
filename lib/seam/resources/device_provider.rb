@@ -113,6 +113,7 @@ module Seam
       # - `assa_abloy_credential_service`
       # - `tedee`
       # - `honeywell_resideo`
+      # - `honeywell_tcc`
       # - `first_alert`
       # - `latch`
       # - `akiles`
