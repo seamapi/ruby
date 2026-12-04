@@ -30,7 +30,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup
-        uses: ./.github/actions/setup
+        uses: $/.github/actions/setup
         with:
           install_dependencies: 'false'
           gem_credentials: ':${{ inputs.registry_key }}: ${{ secrets.registry_credentials }}'

@@ -776,6 +776,9 @@ $ gh workflow run version.yml --raw-field version=<version>
 
 _GitHub Actions should already be configured: this section is for reference only._
 
+When changing workflow action dependencies, regenerate the
+[Actions lockfile](.github/workflows/actions.lock) using the command in its header.
+
 The following repository secrets must be set on [GitHub Actions]:
 
 - `RUBYGEMS_API_KEY`: RubyGems.org token for publishing gems.
