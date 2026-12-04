@@ -4612,6 +4612,9 @@ module Seam
 
       # The [lock](https://www.seam.co/docs/low-level-apis/smart-locks) reported that its bolt is jammed.
       class LockJammed < SeamEvent
+        # ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.
+        # @return [String, nil]
+        attr_accessor :action_attempt_id
         # Custom metadata of the connected account, present when connected_account_id is provided.
         # @return [Hash{String => String, Boolean}, nil]
         attr_accessor :connected_account_custom_metadata
