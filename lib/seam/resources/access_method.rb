@@ -36,11 +36,27 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.
+        class FailedToDelete < Errors
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `failed_to_delete`
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
         # @return [String]
         # Known values:
         # - `failed_to_issue`
         # - `access_not_provisioned`
+        # - `failed_to_delete`
         attr_accessor :error_code
         # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
         # @return [String]
@@ -51,7 +67,8 @@ module Seam
 
         discriminated_by :error_code, {
           "failed_to_issue" => FailedToIssue,
-          "access_not_provisioned" => AccessNotProvisioned
+          "access_not_provisioned" => AccessNotProvisioned,
+          "failed_to_delete" => FailedToDelete
         }.freeze
       end
 

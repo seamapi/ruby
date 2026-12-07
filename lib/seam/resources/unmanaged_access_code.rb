@@ -140,7 +140,7 @@ module Seam
         end
 
         # Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.
-        class ConflictingExternalModification < Errors
+        class ConflictingExternalModifications < Errors
           class ModifiedFields < BaseResource
             # The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).
             # @return [String]
@@ -166,7 +166,7 @@ module Seam
           # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
           # @return [String]
           # Known values:
-          # - `conflicting_external_modification`
+          # - `conflicting_external_modifications`
           attr_accessor :error_code
           # Indicates that this is an access code error.
           # @return [TrueClass]
@@ -526,7 +526,7 @@ module Seam
         # - `failed_to_remove_from_device`
         # - `duplicate_code_on_device`
         # - `no_space_for_access_code_on_device`
-        # - `conflicting_external_modification`
+        # - `conflicting_external_modifications`
         # - `access_code_inactive`
         # - `code_constraints_violated`
         # - `failed_to_delete`
@@ -559,7 +559,7 @@ module Seam
           "failed_to_remove_from_device" => FailedToRemoveFromDevice,
           "duplicate_code_on_device" => DuplicateCodeOnDevice,
           "no_space_for_access_code_on_device" => NoSpaceForAccessCodeOnDevice,
-          "conflicting_external_modification" => ConflictingExternalModification,
+          "conflicting_external_modifications" => ConflictingExternalModifications,
           "access_code_inactive" => AccessCodeInactive,
           "code_constraints_violated" => CodeConstraintsViolated,
           "failed_to_delete" => FailedToDelete,
