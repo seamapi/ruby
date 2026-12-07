@@ -1734,6 +1734,14 @@ module Seam
         # Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
         # @return [Boolean, nil]
         attr_accessor :is_backup_code
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1766,6 +1774,14 @@ module Seam
         # Known values:
         # - `access_method.revoked`
         attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1798,6 +1814,14 @@ module Seam
         # Known values:
         # - `access_method.card_encoding_required`
         attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1833,6 +1857,14 @@ module Seam
         # IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device.
         # @return [Array<String>]
         attr_accessor :failed_to_delete_access_code_ids
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1871,6 +1903,14 @@ module Seam
         # Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
         # @return [Boolean, nil]
         attr_accessor :is_backup_code
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1903,6 +1943,14 @@ module Seam
         # Known values:
         # - `access_method.created`
         attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1935,6 +1983,14 @@ module Seam
         # Known values:
         # - `access_method.delay_in_issuing`
         attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -1967,6 +2023,54 @@ module Seam
         # Known values:
         # - `access_method.failed_to_issue`
         attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # Seam has not removed this access method from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and the accompanying `failed_to_delete` error clears automatically once the access method is removed.
+      class AccessMethodFailedToDelete < SeamEvent
+        # IDs of the access grants associated with this access method.
+        # @return [Array<String>]
+        attr_accessor :access_grant_ids
+        # Keys of the access grants associated with this access method (if present).
+        # @return [Array<String>]
+        attr_accessor :access_grant_keys
+        # ID of the affected access method.
+        # @return [String]
+        attr_accessor :access_method_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_method.failed_to_delete`
+        attr_accessor :event_type
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # @return [String, nil]
+        # Known values:
+        # - `code`
+        # - `card`
+        # - `mobile_key`
+        # - `cloud_key`
+        attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
         attr_accessor :workspace_id
@@ -4426,6 +4530,19 @@ module Seam
         # ID of the Seam action attempt that triggered this lock. Present only when the lock was initiated through Seam (via a `LOCK_DOOR` action attempt).
         # @return [String, nil]
         attr_accessor :action_attempt_id
+        # Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.
+        # @return [Array<String>]
+        # Known values:
+        # - `thumbturn`
+        # - `inside_button`
+        # - `keypad_lock_button`
+        # - `mechanical_key`
+        # - `interior_handle`
+        # - `exterior_handle`
+        # - `request_to_exit`
+        # - `inside`
+        # - `outside`
+        attr_accessor :actuation_labels
         # Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
         # @return [String, nil]
         attr_accessor :code
@@ -4493,6 +4610,19 @@ module Seam
         # ID of the Seam action attempt that triggered this unlock. Present only when the unlock was initiated through Seam (via an `UNLOCK_DOOR` action attempt).
         # @return [String, nil]
         attr_accessor :action_attempt_id
+        # Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.
+        # @return [Array<String>]
+        # Known values:
+        # - `thumbturn`
+        # - `inside_button`
+        # - `keypad_lock_button`
+        # - `mechanical_key`
+        # - `interior_handle`
+        # - `exterior_handle`
+        # - `request_to_exit`
+        # - `inside`
+        # - `outside`
+        attr_accessor :actuation_labels
         # Code (PIN) that was used to unlock the affected device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
         # @return [String, nil]
         attr_accessor :code
@@ -5487,6 +5617,7 @@ module Seam
       # - `access_method.created`
       # - `access_method.delay_in_issuing`
       # - `access_method.failed_to_issue`
+      # - `access_method.failed_to_delete`
       # - `acs_system.connected`
       # - `acs_system.added`
       # - `acs_system.disconnected`
@@ -5614,6 +5745,7 @@ module Seam
         "access_method.created" => AccessMethodCreated,
         "access_method.delay_in_issuing" => AccessMethodDelayInIssuing,
         "access_method.failed_to_issue" => AccessMethodFailedToIssue,
+        "access_method.failed_to_delete" => AccessMethodFailedToDelete,
         "acs_system.connected" => AcsSystemConnected,
         "acs_system.added" => AcsSystemAdded,
         "acs_system.disconnected" => AcsSystemDisconnected,

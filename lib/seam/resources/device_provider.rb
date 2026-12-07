@@ -106,6 +106,7 @@ module Seam
       # - `four_suites`
       # - `dormakaba_oracode`
       # - `dormakaba_oracode_iho`
+      # - `dormakaba_lyazon`
       # - `pti`
       # - `wyze`
       # - `seam_passport`
@@ -114,6 +115,9 @@ module Seam
       # - `tedee`
       # - `honeywell_resideo`
       # - `honeywell_tcc`
+      # - `nexia`
+      # - `trane_home`
+      # - `american_standard_home`
       # - `first_alert`
       # - `latch`
       # - `akiles`
@@ -152,6 +156,8 @@ module Seam
       # - `sonos`
       # - `hayward_omnilogic`
       # - `jandy_iaqualink`
+      # - `pentair_intellicenter`
+      # - `hikvision`
       # - `tuya`
       attr_accessor :device_provider_name
       # Display name for the device provider.

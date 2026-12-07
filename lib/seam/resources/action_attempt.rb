@@ -969,6 +969,7 @@ module Seam
             # Known values:
             # - `failed_to_issue`
             # - `access_not_provisioned`
+            # - `failed_to_delete`
             attr_accessor :error_code
             # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
             # @return [String]

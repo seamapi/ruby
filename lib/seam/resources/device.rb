@@ -647,6 +647,39 @@ module Seam
           attr_accessor :relay_name
         end
 
+        class DormakabaLyazonMetadata < BaseResource
+          # Whether the dormakaba Lyazon device has been commissioned.
+          # @return [Boolean, nil]
+          attr_accessor :commissioned
+          # Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+          # @return [String, nil]
+          attr_accessor :credential_operation_mode
+          # Device ID for a dormakaba Lyazon access device.
+          # @return [String, nil]
+          attr_accessor :device_id
+          # Firmware version of the dormakaba Lyazon device.
+          # @return [String, nil]
+          attr_accessor :firmware_version
+          # Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`.
+          # @return [String, nil]
+          attr_accessor :model
+          # Name of the dormakaba Lyazon access device.
+          # @return [String, nil]
+          attr_accessor :name
+          # Operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+          # @return [String, nil]
+          attr_accessor :operation_mode
+          # ID of the site that contains the dormakaba Lyazon device.
+          # @return [String, nil]
+          attr_accessor :site_id
+          # Name of the site that contains the dormakaba Lyazon device.
+          # @return [String, nil]
+          attr_accessor :site_name
+          # Wi-Fi signal strength state reported by the dormakaba Lyazon device.
+          # @return [String, nil]
+          attr_accessor :wifi_rssi_state
+        end
+
         class DormakabaOracodeIhoMetadata < BaseResource
           class UserLevels < BaseResource
             # @return [Float, nil]
@@ -778,21 +811,6 @@ module Seam
           # Device ID for a Honeywell Resideo device.
           # @return [String, nil]
           attr_accessor :honeywell_resideo_device_id
-        end
-
-        class HoneywellTccMetadata < BaseResource
-          # Device ID of the thermostat in Honeywell Total Connect Comfort.
-          # @return [String, nil]
-          attr_accessor :device_id
-          # Name of the thermostat in Honeywell Total Connect Comfort.
-          # @return [String, nil]
-          attr_accessor :device_name
-          # ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
-          # @return [String, nil]
-          attr_accessor :location_id
-          # MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
-          # @return [String, nil]
-          attr_accessor :mac_address
         end
 
         class IglooMetadata < BaseResource
@@ -1890,6 +1908,9 @@ module Seam
         # Metadata for a ControlByWeb device.
         # @return [ControlbywebMetadata, nil]
         resource_accessor :controlbyweb_metadata, ControlbywebMetadata
+        # Metadata for a dormakaba Lyazon device.
+        # @return [DormakabaLyazonMetadata, nil]
+        resource_accessor :dormakaba_lyazon_metadata, DormakabaLyazonMetadata
         # Metadata for a dormakaba Oracode Homeowner's Portal device.
         # @return [DormakabaOracodeIhoMetadata, nil]
         resource_accessor :dormakaba_oracode_iho_metadata, DormakabaOracodeIhoMetadata
@@ -1911,9 +1932,6 @@ module Seam
         # Metadata for a Honeywell Resideo device.
         # @return [HoneywellResideoMetadata, nil]
         resource_accessor :honeywell_resideo_metadata, HoneywellResideoMetadata
-        # Metadata for a Honeywell Total Connect Comfort thermostat.
-        # @return [HoneywellTccMetadata, nil]
-        resource_accessor :honeywell_tcc_metadata, HoneywellTccMetadata
         # Metadata for an igloo device.
         # @return [IglooMetadata, nil]
         resource_accessor :igloo_metadata, IglooMetadata
@@ -2884,6 +2902,7 @@ module Seam
       # - `igloohome_lock`
       # - `four_suites_door`
       # - `dormakaba_oracode_door`
+      # - `dormakaba_lyazon_lock`
       # - `tedee_lock`
       # - `akiles_lock`
       # - `ultraloq_lock`
@@ -2905,6 +2924,7 @@ module Seam
       # - `sensibo_thermostat`
       # - `cielo_thermostat`
       # - `honeywell_tcc_thermostat`
+      # - `nexia_thermostat`
       # - `smartthings_thermostat`
       # - `ios_phone`
       # - `android_phone`

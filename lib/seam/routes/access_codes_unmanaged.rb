@@ -14,12 +14,15 @@ module Seam
       #
       # Note that not all device providers support converting an unmanaged access code to a managed access code.
       # @param access_code_id [String] ID of the unmanaged access code that you want to convert to a managed access code.
-      # @param allow_external_modification [Boolean, nil] Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.
+      # @param allow_external_modification [Boolean, nil]
+      # @deprecated allow_external_modification: Use `allow_external_modifications` instead.
+      # @param allow_external_modifications [Boolean, nil] Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.
       # @param force [Boolean, nil] Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set `force` to `true`.
-      # @param is_external_modification_allowed [Boolean, nil] Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.
+      # @param is_external_modification_allowed [Boolean, nil]
+      # @deprecated is_external_modification_allowed: Use `allow_external_modifications` instead.
       # @return [nil] OK
-      def convert_to_managed(access_code_id:, allow_external_modification: nil, force: nil, is_external_modification_allowed: nil)
-        @client.patch("/access_codes/unmanaged/convert_to_managed", {access_code_id: access_code_id, allow_external_modification: allow_external_modification, force: force, is_external_modification_allowed: is_external_modification_allowed}.compact)
+      def convert_to_managed(access_code_id:, allow_external_modification: nil, allow_external_modifications: nil, force: nil, is_external_modification_allowed: nil)
+        @client.patch("/access_codes/unmanaged/convert_to_managed", {access_code_id: access_code_id, allow_external_modification: allow_external_modification, allow_external_modifications: allow_external_modifications, force: force, is_external_modification_allowed: is_external_modification_allowed}.compact)
 
         nil
       end
@@ -68,12 +71,15 @@ module Seam
       # Updates a specified [unmanaged access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/migrating-existing-access-codes).
       # @param access_code_id [String] ID of the unmanaged access code that you want to update.
       # @param is_managed [Boolean]
-      # @param allow_external_modification [Boolean, nil] Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.
+      # @param allow_external_modification [Boolean, nil]
+      # @deprecated allow_external_modification: Use `allow_external_modifications` instead.
+      # @param allow_external_modifications [Boolean, nil] Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.
       # @param force [Boolean, nil] Indicates whether to force the unmanaged access code update.
-      # @param is_external_modification_allowed [Boolean, nil] Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.
+      # @param is_external_modification_allowed [Boolean, nil]
+      # @deprecated is_external_modification_allowed: Use `allow_external_modifications` instead.
       # @return [nil] OK
-      def update(access_code_id:, is_managed:, allow_external_modification: nil, force: nil, is_external_modification_allowed: nil)
-        @client.patch("/access_codes/unmanaged/update", {access_code_id: access_code_id, is_managed: is_managed, allow_external_modification: allow_external_modification, force: force, is_external_modification_allowed: is_external_modification_allowed}.compact)
+      def update(access_code_id:, is_managed:, allow_external_modification: nil, allow_external_modifications: nil, force: nil, is_external_modification_allowed: nil)
+        @client.patch("/access_codes/unmanaged/update", {access_code_id: access_code_id, is_managed: is_managed, allow_external_modification: allow_external_modification, allow_external_modifications: allow_external_modifications, force: force, is_external_modification_allowed: is_external_modification_allowed}.compact)
 
         nil
       end

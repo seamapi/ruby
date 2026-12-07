@@ -370,6 +370,7 @@ module Seam
       # - `hotek_site`
       # - `kisi_organization`
       # - `akiles_organization`
+      # - `hikvision_terminal`
       attr_accessor :external_type
       # Display name that corresponds to the brand-specific terminology for the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) type.
       # @return [String, nil]

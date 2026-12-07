@@ -1099,6 +1099,7 @@ module Seam
       # - `igloohome_lock`
       # - `four_suites_door`
       # - `dormakaba_oracode_door`
+      # - `dormakaba_lyazon_lock`
       # - `tedee_lock`
       # - `akiles_lock`
       # - `ultraloq_lock`
@@ -1120,6 +1121,7 @@ module Seam
       # - `sensibo_thermostat`
       # - `cielo_thermostat`
       # - `honeywell_tcc_thermostat`
+      # - `nexia_thermostat`
       # - `smartthings_thermostat`
       # - `ios_phone`
       # - `android_phone`
