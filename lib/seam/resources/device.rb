@@ -813,6 +813,21 @@ module Seam
           attr_accessor :honeywell_resideo_device_id
         end
 
+        class HoneywellTccMetadata < BaseResource
+          # Device ID of the thermostat in Honeywell Total Connect Comfort.
+          # @return [String, nil]
+          attr_accessor :device_id
+          # Name of the thermostat in Honeywell Total Connect Comfort.
+          # @return [String, nil]
+          attr_accessor :device_name
+          # ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
+          # @return [String, nil]
+          attr_accessor :location_id
+          # MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
+          # @return [String, nil]
+          attr_accessor :mac_address
+        end
+
         class IglooMetadata < BaseResource
           # Bridge ID for an igloo device.
           # @return [String, nil]
@@ -1932,6 +1947,9 @@ module Seam
         # Metadata for a Honeywell Resideo device.
         # @return [HoneywellResideoMetadata, nil]
         resource_accessor :honeywell_resideo_metadata, HoneywellResideoMetadata
+        # Metadata for a Honeywell Total Connect Comfort thermostat.
+        # @return [HoneywellTccMetadata, nil]
+        resource_accessor :honeywell_tcc_metadata, HoneywellTccMetadata
         # Metadata for an igloo device.
         # @return [IglooMetadata, nil]
         resource_accessor :igloo_metadata, IglooMetadata
