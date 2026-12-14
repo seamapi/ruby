@@ -158,6 +158,7 @@ module Seam
       # - `jandy_iaqualink`
       # - `pentair_intellicenter`
       # - `hikvision`
+      # - `hikvision_camera`
       # - `tuya`
       attr_accessor :device_provider_name
       # Display name for the device provider.

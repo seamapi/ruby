@@ -82,7 +82,7 @@ module Seam
         }.freeze
       end
 
-      # Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam).
+      # Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam).
       # @return [CustomerData, nil]
       resource_accessor :customer_data, CustomerData
       # Geographic coordinates (latitude and longitude) of the space.

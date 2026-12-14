@@ -16,13 +16,15 @@ module Seam
       #
       # See also: [Connect Webview Process](https://www.seam.co/docs/core-concepts/connect-webviews/connect-webview-process).
       # @param accepted_capabilities [Array<String>, nil] List of accepted device capabilities that restrict the types of devices that can be connected through the Connect Webview. If not provided, defaults will be determined based on the accepted providers.
-      # @param accepted_providers [Array<String>, nil] Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+      # @param accepted_providers [Array<String>, nil] Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+      # @deprecated accepted_providers: Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
       # @param automatically_manage_new_devices [Boolean, nil] Indicates whether newly-added devices should appear as [managed devices](https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices). See also: [Customize the Behavior Settings of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews).
       # @param custom_metadata [Hash{String => String, Boolean}, nil] Custom metadata that you want to associate with the Connect Webview. Supports up to 50 JSON key:value pairs, with key names up to 40 characters long that cannot contain a period (.). [Adding custom metadata to a Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews/attaching-custom-data-to-the-connect-webview) enables you to store custom information, like customer details or internal IDs from your application. The custom metadata is then transferred to any [connected accounts](https://www.seam.co/docs/core-concepts/connected-accounts) that were connected using the Connect Webview, making it easy to find and filter these resources in your [workspace](https://www.seam.co/docs/core-concepts/workspaces). You can also [filter Connect Webviews by custom metadata](https://www.seam.co/docs/core-concepts/connect-webviews/filtering-connect-webviews-by-custom-metadata). Set a key to `null` or to an empty string to remove that key from the custom metadata.
       # @param custom_redirect_failure_url [String, nil] Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the `custom_redirect_url`.
       # @param custom_redirect_url [String, nil] URL that you want to redirect the user to after the provider login is complete.
       # @param customer_key [String, nil] Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error.
       # @param excluded_providers [Array<String>, nil] List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+      # @deprecated excluded_providers: Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
       # @param provider_category [String, nil] Specifies the category of providers that you want to include. To list all providers within a category, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with the desired `provider_category` filter.
       # @param wait_for_device_creation [Boolean, nil] Indicates whether Seam should finish syncing all devices in a newly-connected account before completing the associated Connect Webview. See also: [Customize the Behavior Settings of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews).
       # @return [Seam::Resources::ConnectWebview] OK
@@ -66,6 +68,19 @@ module Seam
         res = @client.get("/connect_webviews/list", {custom_metadata_has: custom_metadata_has, customer_key: customer_key, limit: limit, page_cursor: page_cursor, search: search, user_identifier_key: user_identifier_key}.compact)
 
         Seam::Resources::ConnectWebview.list_from_http_response(res, "connect_webviews", "/connect_webviews/list")
+      end
+
+      # Creates a new [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews) that lets a user sign in again to the provider of an existing [connected account](https://www.seam.co/docs/core-concepts/connected-accounts), for example after the account was disconnected.
+      #
+      # The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+      # @param connected_account_id [String] ID of the connected account that you want to reconnect.
+      # @param custom_redirect_failure_url [String, nil] Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the `custom_redirect_url`.
+      # @param custom_redirect_url [String, nil] URL that you want to redirect the user to after the provider login is complete.
+      # @return [Seam::Resources::ConnectWebview] OK
+      def reconnect(connected_account_id:, custom_redirect_failure_url: nil, custom_redirect_url: nil)
+        res = @client.post("/connect_webviews/reconnect", {connected_account_id: connected_account_id, custom_redirect_failure_url: custom_redirect_failure_url, custom_redirect_url: custom_redirect_url}.compact)
+
+        Seam::Resources::ConnectWebview.from_http_response(res, "connect_webview", "/connect_webviews/reconnect")
       end
     end
   end

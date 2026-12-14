@@ -717,6 +717,595 @@ module Seam
         date_accessor :occurred_at
       end
 
+      # An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was issued.
+      class AccessCodeIssued < SeamEvent
+        # ID of the affected access code.
+        # @return [String]
+        attr_accessor :access_code_id
+        # Code for the affected access code.
+        # @return [String]
+        attr_accessor :code
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the affected access code.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the device associated with the affected access code.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_code.issued`
+        attr_accessor :event_type
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # Seam has not yet issued this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes), even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and the accompanying `delay_in_issuing` warning clears automatically once issuance succeeds.
+      class AccessCodeDelayInIssuing < SeamEvent
+        class AccessCodeErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class AccessCodeWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        # Errors associated with the access code.
+        # @return [Array<AccessCodeErrors>]
+        resource_list_accessor :access_code_errors, AccessCodeErrors
+        # Warnings associated with the access code.
+        # @return [Array<AccessCodeWarnings>]
+        resource_list_accessor :access_code_warnings, AccessCodeWarnings
+        # Errors associated with the connected account.
+        # @return [Array<ConnectedAccountErrors>]
+        resource_list_accessor :connected_account_errors, ConnectedAccountErrors
+        # Warnings associated with the connected account.
+        # @return [Array<ConnectedAccountWarnings>]
+        resource_list_accessor :connected_account_warnings, ConnectedAccountWarnings
+        # Errors associated with the device.
+        # @return [Array<DeviceErrors>]
+        resource_list_accessor :device_errors, DeviceErrors
+        # Warnings associated with the device.
+        # @return [Array<DeviceWarnings>]
+        resource_list_accessor :device_warnings, DeviceWarnings
+        # ID of the affected access code.
+        # @return [String]
+        attr_accessor :access_code_id
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the affected access code.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the device associated with the affected access code.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_code.delay_in_issuing`
+        attr_accessor :event_type
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # Seam was unable to issue this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. The accompanying `failed_to_issue` error clears automatically if the access code is eventually issued.
+      class AccessCodeFailedToIssue < SeamEvent
+        class AccessCodeErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class AccessCodeWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        # Errors associated with the access code.
+        # @return [Array<AccessCodeErrors>]
+        resource_list_accessor :access_code_errors, AccessCodeErrors
+        # Warnings associated with the access code.
+        # @return [Array<AccessCodeWarnings>]
+        resource_list_accessor :access_code_warnings, AccessCodeWarnings
+        # Errors associated with the connected account.
+        # @return [Array<ConnectedAccountErrors>]
+        resource_list_accessor :connected_account_errors, ConnectedAccountErrors
+        # Warnings associated with the connected account.
+        # @return [Array<ConnectedAccountWarnings>]
+        resource_list_accessor :connected_account_warnings, ConnectedAccountWarnings
+        # Errors associated with the device.
+        # @return [Array<DeviceErrors>]
+        resource_list_accessor :device_errors, DeviceErrors
+        # Warnings associated with the device.
+        # @return [Array<DeviceWarnings>]
+        resource_list_accessor :device_warnings, DeviceWarnings
+        # ID of the affected access code.
+        # @return [String]
+        attr_accessor :access_code_id
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the affected access code.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the device associated with the affected access code.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_code.failed_to_issue`
+        attr_accessor :event_type
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # Seam was unable to apply this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes)'s requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `failed_to_update` error clears automatically once the update is applied.
+      class AccessCodeFailedToUpdate < SeamEvent
+        class AccessCodeErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class AccessCodeWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        # Errors associated with the access code.
+        # @return [Array<AccessCodeErrors>]
+        resource_list_accessor :access_code_errors, AccessCodeErrors
+        # Warnings associated with the access code.
+        # @return [Array<AccessCodeWarnings>]
+        resource_list_accessor :access_code_warnings, AccessCodeWarnings
+        # Errors associated with the connected account.
+        # @return [Array<ConnectedAccountErrors>]
+        resource_list_accessor :connected_account_errors, ConnectedAccountErrors
+        # Warnings associated with the connected account.
+        # @return [Array<ConnectedAccountWarnings>]
+        resource_list_accessor :connected_account_warnings, ConnectedAccountWarnings
+        # Errors associated with the device.
+        # @return [Array<DeviceErrors>]
+        resource_list_accessor :device_errors, DeviceErrors
+        # Warnings associated with the device.
+        # @return [Array<DeviceWarnings>]
+        resource_list_accessor :device_warnings, DeviceWarnings
+        # ID of the affected access code.
+        # @return [String]
+        attr_accessor :access_code_id
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the affected access code.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the device associated with the affected access code.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_code.failed_to_update`
+        attr_accessor :event_type
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `failed_to_revert_external_modifications` error clears automatically once the device matches.
+      class AccessCodeFailedToRevertExternalModifications < SeamEvent
+        class AccessCodeErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class AccessCodeWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ConnectedAccountWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceErrors < BaseResource
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :error_code
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class DeviceWarnings < BaseResource
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
+        class ModifiedFrom < BaseResource
+          # PIN code.
+          # @return [String, nil]
+          attr_accessor :code
+          # End time.
+          # @return [String, nil]
+          attr_accessor :ends_at
+          # Start time.
+          # @return [String, nil]
+          attr_accessor :starts_at
+        end
+
+        class ModifiedTo < BaseResource
+          # PIN code.
+          # @return [String, nil]
+          attr_accessor :code
+          # End time.
+          # @return [String, nil]
+          attr_accessor :ends_at
+          # Start time.
+          # @return [String, nil]
+          attr_accessor :starts_at
+        end
+
+        # Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.
+        # @return [ModifiedFrom, nil]
+        resource_accessor :modified_from, ModifiedFrom
+        # Values found on the device for the properties that were changed outside Seam.
+        # @return [ModifiedTo, nil]
+        resource_accessor :modified_to, ModifiedTo
+        # Errors associated with the access code.
+        # @return [Array<AccessCodeErrors>]
+        resource_list_accessor :access_code_errors, AccessCodeErrors
+        # Warnings associated with the access code.
+        # @return [Array<AccessCodeWarnings>]
+        resource_list_accessor :access_code_warnings, AccessCodeWarnings
+        # Errors associated with the connected account.
+        # @return [Array<ConnectedAccountErrors>]
+        resource_list_accessor :connected_account_errors, ConnectedAccountErrors
+        # Warnings associated with the connected account.
+        # @return [Array<ConnectedAccountWarnings>]
+        resource_list_accessor :connected_account_warnings, ConnectedAccountWarnings
+        # Errors associated with the device.
+        # @return [Array<DeviceErrors>]
+        resource_list_accessor :device_errors, DeviceErrors
+        # Warnings associated with the device.
+        # @return [Array<DeviceWarnings>]
+        resource_list_accessor :device_warnings, DeviceWarnings
+        # ID of the affected access code.
+        # @return [String]
+        attr_accessor :access_code_id
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the affected access code.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the device associated with the affected access code.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `access_code.failed_to_revert_external_modifications`
+        attr_accessor :event_type
+        # Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.
+        # @return [Boolean, nil]
+        attr_accessor :is_access_code_deactivated_externally
+        # Indicates whether the access code was removed from the device outside Seam.
+        # @return [Boolean, nil]
+        attr_accessor :is_access_code_deleted_externally
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
       # Seam was unable to remove an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from the device in time after it was deleted or its `ends_at` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and the accompanying `failed_to_delete` error clears automatically once the access code is no longer usable on the device.
       class AccessCodeFailedToDelete < SeamEvent
         class AccessCodeErrors < BaseResource
@@ -5341,6 +5930,13 @@ module Seam
         # The customer key associated with the device, if any.
         # @return [String, nil]
         attr_accessor :customer_key
+        # Unique objects detected by the camera. Omitted when no recognized object type was detected.
+        # @return [Array<String>]
+        # Known values:
+        # - `human`
+        # - `vehicle`
+        # - `package`
+        attr_accessor :detected_objects
         # Custom metadata of the device, present when device_id is provided.
         # @return [Hash{String => String, Boolean}, nil]
         attr_accessor :device_custom_metadata
@@ -5366,14 +5962,6 @@ module Seam
         # IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
         # @return [Array<String>]
         attr_accessor :media_ids
-        # Sub-type of motion detected, if available.
-        # @return [String, nil]
-        # Known values:
-        # - `human`
-        # - `vehicle`
-        # - `package`
-        # - `other`
-        attr_accessor :motion_sub_type
         # URL to a short video clip captured at the time of activation.
         # @return [String, nil]
         attr_accessor :video_url
@@ -5591,6 +6179,11 @@ module Seam
       # - `access_code.removed_from_device`
       # - `access_code.delay_in_setting_on_device`
       # - `access_code.failed_to_set_on_device`
+      # - `access_code.issued`
+      # - `access_code.delay_in_issuing`
+      # - `access_code.failed_to_issue`
+      # - `access_code.failed_to_update`
+      # - `access_code.failed_to_revert_external_modifications`
       # - `access_code.failed_to_delete`
       # - `access_code.deleted`
       # - `access_code.delay_in_removing_from_device`
@@ -5719,6 +6312,11 @@ module Seam
         "access_code.removed_from_device" => AccessCodeRemovedFromDevice,
         "access_code.delay_in_setting_on_device" => AccessCodeDelayInSettingOnDevice,
         "access_code.failed_to_set_on_device" => AccessCodeFailedToSetOnDevice,
+        "access_code.issued" => AccessCodeIssued,
+        "access_code.delay_in_issuing" => AccessCodeDelayInIssuing,
+        "access_code.failed_to_issue" => AccessCodeFailedToIssue,
+        "access_code.failed_to_update" => AccessCodeFailedToUpdate,
+        "access_code.failed_to_revert_external_modifications" => AccessCodeFailedToRevertExternalModifications,
         "access_code.failed_to_delete" => AccessCodeFailedToDelete,
         "access_code.deleted" => AccessCodeDeleted,
         "access_code.delay_in_removing_from_device" => AccessCodeDelayInRemovingFromDevice,

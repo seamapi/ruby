@@ -16,6 +16,7 @@ module Seam
       # @param requested_access_methods [Array<Hash>]
       # @param access_grant_key [String, nil] Unique key for the access grant within the workspace.
       # @param acs_entrance_ids [Array<String>, nil] Set of IDs of the [entrances](https://www.seam.co/docs/api/acs/systems/list) to which access is being granted.
+      # @param customer_key [String, nil] Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
       # @param customization_profile_id [String, nil] ID of the customization profile to apply to the Access Grant and its access methods.
       # @param device_ids [Array<String>, nil] Set of IDs of the [devices](https://www.seam.co/docs/api/devices/list) to which access is being granted.
       # @param ends_at [String, Seam::Null, nil] Date and time at which the validity of the new grant ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
@@ -28,8 +29,8 @@ module Seam
       # @param user_identity_id [String, nil] ID of user identity for whom access is being granted.
       # @param workflow_key [String, nil] Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same `workflow_key` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with `/customers/push_data` are billed by reservation and do not share credits with Access Grants created here.
       # @return [Seam::Resources::AccessGrant] OK
-      def create(requested_access_methods:, access_grant_key: nil, acs_entrance_ids: nil, customization_profile_id: nil, device_ids: nil, ends_at: nil, name: nil, reservation_key: nil, space_ids: nil, space_keys: nil, starts_at: nil, user_identity: nil, user_identity_id: nil, workflow_key: nil)
-        res = @client.post("/access_grants/create", {requested_access_methods: requested_access_methods, access_grant_key: access_grant_key, acs_entrance_ids: acs_entrance_ids, customization_profile_id: customization_profile_id, device_ids: device_ids, ends_at: ends_at, name: name, reservation_key: reservation_key, space_ids: space_ids, space_keys: space_keys, starts_at: starts_at, user_identity: user_identity, user_identity_id: user_identity_id, workflow_key: workflow_key}.compact)
+      def create(requested_access_methods:, access_grant_key: nil, acs_entrance_ids: nil, customer_key: nil, customization_profile_id: nil, device_ids: nil, ends_at: nil, name: nil, reservation_key: nil, space_ids: nil, space_keys: nil, starts_at: nil, user_identity: nil, user_identity_id: nil, workflow_key: nil)
+        res = @client.post("/access_grants/create", {requested_access_methods: requested_access_methods, access_grant_key: access_grant_key, acs_entrance_ids: acs_entrance_ids, customer_key: customer_key, customization_profile_id: customization_profile_id, device_ids: device_ids, ends_at: ends_at, name: name, reservation_key: reservation_key, space_ids: space_ids, space_keys: space_keys, starts_at: starts_at, user_identity: user_identity, user_identity_id: user_identity_id, workflow_key: workflow_key}.compact)
 
         Seam::Resources::AccessGrant.from_http_response(res, "access_grant", "/access_grants/create")
       end
