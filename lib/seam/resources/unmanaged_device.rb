@@ -1129,6 +1129,7 @@ module Seam
       # - `tapo_camera`
       # - `arlo_camera`
       # - `reolink_camera`
+      # - `hikvision_camera`
       # - `unifi_protect_camera`
       # - `sonos_speaker`
       # - `alertify_sensor`

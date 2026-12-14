@@ -804,6 +804,18 @@ module Seam
           attr_accessor :door_name
         end
 
+        class HikvisionCameraMetadata < BaseResource
+          # Device name configured on the camera.
+          # @return [String, nil]
+          attr_accessor :device_name
+          # Firmware version reported by the camera.
+          # @return [String, nil]
+          attr_accessor :firmware_version
+          # Model reported by the Hikvision camera.
+          # @return [String, nil]
+          attr_accessor :model
+        end
+
         class HoneywellResideoMetadata < BaseResource
           # Device name for a Honeywell Resideo device.
           # @return [String, nil]
@@ -1944,6 +1956,9 @@ module Seam
         # Metadata for a Genie device.
         # @return [GenieMetadata, nil]
         resource_accessor :genie_metadata, GenieMetadata
+        # Metadata for a Hikvision camera.
+        # @return [HikvisionCameraMetadata, nil]
+        resource_accessor :hikvision_camera_metadata, HikvisionCameraMetadata
         # Metadata for a Honeywell Resideo device.
         # @return [HoneywellResideoMetadata, nil]
         resource_accessor :honeywell_resideo_metadata, HoneywellResideoMetadata
@@ -2950,6 +2965,7 @@ module Seam
       # - `tapo_camera`
       # - `arlo_camera`
       # - `reolink_camera`
+      # - `hikvision_camera`
       # - `unifi_protect_camera`
       # - `sonos_speaker`
       # - `alertify_sensor`

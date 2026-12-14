@@ -213,12 +213,66 @@ module Seam
           date_accessor :created_at
         end
 
+        # Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. This error clears automatically if the access code is eventually issued.
+        class FailedToIssue < Errors
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `failed_to_issue`
+          attr_accessor :error_code
+          # Indicates that this is an access code error.
+          # @return [TrueClass]
+          attr_accessor :is_access_code_error
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time, nil]
+          date_accessor :created_at
+        end
+
+        # Seam was unable to apply this access code's requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the update is applied.
+        class FailedToUpdate < Errors
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `failed_to_update`
+          attr_accessor :error_code
+          # Indicates that this is an access code error.
+          # @return [TrueClass]
+          attr_accessor :is_access_code_error
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time, nil]
+          date_accessor :created_at
+        end
+
         # Seam was unable to remove this access code from the device in time after it was deleted or its `ends_at` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and this error clears automatically once the access code is no longer usable on the device.
         class FailedToDelete < Errors
           # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
           # @return [String]
           # Known values:
           # - `failed_to_delete`
+          attr_accessor :error_code
+          # Indicates that this is an access code error.
+          # @return [TrueClass]
+          attr_accessor :is_access_code_error
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Date and time at which Seam created the error.
+          # @return [Time, nil]
+          date_accessor :created_at
+        end
+
+        # Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.
+        class FailedToRevertExternalModifications < Errors
+          # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `failed_to_revert_external_modifications`
           attr_accessor :error_code
           # Indicates that this is an access code error.
           # @return [TrueClass]
@@ -527,7 +581,10 @@ module Seam
         # - `conflicting_external_modifications`
         # - `access_code_inactive`
         # - `code_constraints_violated`
+        # - `failed_to_issue`
+        # - `failed_to_update`
         # - `failed_to_delete`
+        # - `failed_to_revert_external_modifications`
         # - `account_disconnected`
         # - `salto_ks_subscription_limit_exceeded`
         # - `insufficient_permissions`
@@ -560,7 +617,10 @@ module Seam
           "conflicting_external_modifications" => ConflictingExternalModifications,
           "access_code_inactive" => AccessCodeInactive,
           "code_constraints_violated" => CodeConstraintsViolated,
+          "failed_to_issue" => FailedToIssue,
+          "failed_to_update" => FailedToUpdate,
           "failed_to_delete" => FailedToDelete,
+          "failed_to_revert_external_modifications" => FailedToRevertExternalModifications,
           "account_disconnected" => AccountDisconnected,
           "salto_ks_subscription_limit_exceeded" => SaltoKsSubscriptionLimitExceeded,
           "insufficient_permissions" => InsufficientPermissions,
@@ -731,6 +791,21 @@ module Seam
           date_accessor :created_at
         end
 
+        # Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and this warning clears automatically once issuance succeeds.
+        class DelayInIssuing < Warnings
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `delay_in_issuing`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time, nil]
+          date_accessor :created_at
+        end
+
         # Third-party integration detected that may cause access codes to fail.
         class ThirdPartyIntegrationDetected < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
@@ -850,6 +925,7 @@ module Seam
         # - `external_modification_in_effect`
         # - `delay_in_setting_on_device`
         # - `delay_in_removing_from_device`
+        # - `delay_in_issuing`
         # - `third_party_integration_detected`
         # - `igloo_algopin_must_be_used_within_24_hours`
         # - `management_transferred`
@@ -868,6 +944,7 @@ module Seam
           "external_modification_in_effect" => ExternalModificationInEffect,
           "delay_in_setting_on_device" => DelayInSettingOnDevice,
           "delay_in_removing_from_device" => DelayInRemovingFromDevice,
+          "delay_in_issuing" => DelayInIssuing,
           "third_party_integration_detected" => ThirdPartyIntegrationDetected,
           "igloo_algopin_must_be_used_within_24_hours" => IglooAlgopinMustBeUsedWithinN24Hours,
           "management_transferred" => ManagementTransferred,
@@ -917,6 +994,9 @@ module Seam
       # @return [Boolean, nil]
       # @deprecated Use `allow_external_modifications` instead.
       attr_accessor :is_external_modification_allowed
+      # Indicates whether the access code has been issued.
+      # @return [Boolean]
+      attr_accessor :is_issued
       # Indicates whether Seam manages the access code.
       # @return [TrueClass]
       attr_accessor :is_managed
@@ -928,9 +1008,11 @@ module Seam
       attr_accessor :is_one_time_use
       # Indicates whether the code is set on the device according to a preconfigured schedule.
       # @return [Boolean, nil]
+      # @deprecated Use `is_issued` instead.
       attr_accessor :is_scheduled_on_device
       # Indicates whether the access code is waiting for a code assignment.
       # @return [Boolean, nil]
+      # @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.
       attr_accessor :is_waiting_for_code_assignment
       # Name of the access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes. Note that the name provided on Seam is used to identify the code on Seam and is not necessarily the name that will appear in the lock provider's app or on the device. This is because lock providers may have constraints on names, such as length, uniqueness, or characters that can be used. In addition, some lock providers may break down names into components such as `first_name` and `last_name`. To provide a consistent experience, Seam identifies the code on Seam by its name but may modify the name that appears on the lock provider's app or on the device. For example, Seam may add additional characters or truncate the name to meet provider constraints. To help your users identify codes set by Seam, Seam provides the name exactly as it appears on the lock provider's app or on the device as a separate property called `appearance`. This is an object with a `name` property and, optionally, `first_name` and `last_name` properties (for providers that break down a name into components).
       # @return [String, nil]
@@ -939,7 +1021,7 @@ module Seam
       # @return [String, nil]
       attr_accessor :pulled_backup_access_code_id
       # Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
-      # @return [String]
+      # @return [String, nil]
       # Known values:
       # - `setting`
       # - `set`
