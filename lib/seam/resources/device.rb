@@ -804,6 +804,21 @@ module Seam
           attr_accessor :door_name
         end
 
+        class HaywardOmnilogicMetadata < BaseResource
+          # Name of the controller, as set in the Hayward OmniLogic app.
+          # @return [String, nil]
+          attr_accessor :backyard_name
+          # ID of the Hayward OmniLogic controller that the device belongs to.
+          # @return [String, nil]
+          attr_accessor :msp_system_id
+          # ID of the pool or spa within its controller. Only present on a pool or spa.
+          # @return [String, nil]
+          attr_accessor :system_id
+          # Name of the pool or spa, as set in the Hayward OmniLogic app. Only present on a pool or spa.
+          # @return [String, nil]
+          attr_accessor :system_name
+        end
+
         class HikvisionCameraMetadata < BaseResource
           # Device name configured on the camera.
           # @return [String, nil]
@@ -871,6 +886,15 @@ module Seam
           # Keypad ID for an igloohome device.
           # @return [String, nil]
           attr_accessor :keypad_id
+        end
+
+        class JandyIaqualinkMetadata < BaseResource
+          # Serial number of the Jandy iAquaLink controller that the device belongs to.
+          # @return [String, nil]
+          attr_accessor :serial_number
+          # Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa.
+          # @return [String, nil]
+          attr_accessor :system_name
         end
 
         class KeynestMetadata < BaseResource
@@ -1159,6 +1183,21 @@ module Seam
           # Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST.
           # @return [Float, nil]
           attr_accessor :timezone_raw_offset_ms
+        end
+
+        class PentairIntellicenterMetadata < BaseResource
+          # ID of the pool or spa within its installation. Only present on a pool or spa.
+          # @return [String, nil]
+          attr_accessor :body_id
+          # Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.
+          # @return [String, nil]
+          attr_accessor :body_name
+          # ID of the Pentair IntelliCenter installation that the device belongs to.
+          # @return [String, nil]
+          attr_accessor :installation_id
+          # Name of the installation, as set in the Pentair app.
+          # @return [String, nil]
+          attr_accessor :installation_name
         end
 
         class ReolinkMetadata < BaseResource
@@ -1956,6 +1995,9 @@ module Seam
         # Metadata for a Genie device.
         # @return [GenieMetadata, nil]
         resource_accessor :genie_metadata, GenieMetadata
+        # Metadata for a Hayward OmniLogic pool controller, pool, or spa.
+        # @return [HaywardOmnilogicMetadata, nil]
+        resource_accessor :hayward_omnilogic_metadata, HaywardOmnilogicMetadata
         # Metadata for a Hikvision camera.
         # @return [HikvisionCameraMetadata, nil]
         resource_accessor :hikvision_camera_metadata, HikvisionCameraMetadata
@@ -1971,6 +2013,9 @@ module Seam
         # Metadata for an igloohome device.
         # @return [IgloohomeMetadata, nil]
         resource_accessor :igloohome_metadata, IgloohomeMetadata
+        # Metadata for a Jandy iAquaLink pool controller, pool, or spa.
+        # @return [JandyIaqualinkMetadata, nil]
+        resource_accessor :jandy_iaqualink_metadata, JandyIaqualinkMetadata
         # Metadata for a KeyNest device.
         # @return [KeynestMetadata, nil]
         resource_accessor :keynest_metadata, KeynestMetadata
@@ -2001,6 +2046,9 @@ module Seam
         # Metadata for an Omnitec device.
         # @return [OmnitecMetadata, nil]
         resource_accessor :omnitec_metadata, OmnitecMetadata
+        # Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
+        # @return [PentairIntellicenterMetadata, nil]
+        resource_accessor :pentair_intellicenter_metadata, PentairIntellicenterMetadata
         # Metadata for a Reolink camera.
         # @return [ReolinkMetadata, nil]
         resource_accessor :reolink_metadata, ReolinkMetadata
@@ -2238,6 +2286,21 @@ module Seam
         # Precision of the thermostat's period in minutes. For example, if the thermostat supports 15-minute periods, this value is 15. All values are relative to the top of the hour, so for 15 minutes, the periods would be 0, 15, 30, and 45 minutes past the hour.
         # @return [Float, nil]
         attr_accessor :thermostat_daily_program_period_precision_minutes
+      end
+
+      class TemperatureSetting < BaseResource
+        # Operating mode requested from the device's primary temperature controller.
+        # @return [String]
+        # Known values:
+        # - `heat`
+        # - `off`
+        attr_accessor :controller_mode
+        # Temperature to which the controller should heat, in °C. The controller can retain this value while it is off.
+        # @return [Float, nil]
+        attr_accessor :heating_set_point_celsius
+        # Temperature to which the controller should heat, in °F. The controller can retain this value while it is off.
+        # @return [Float, nil]
+        attr_accessor :heating_set_point_fahrenheit
       end
 
       # Known `warning_code` values load as subclasses; unknown values remain Warnings instances for forward compatibility.
@@ -2572,6 +2635,21 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+        class ServiceMode < Warnings
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `service_mode`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Indicates a provider-specific issue that may affect device functionality.
         class ProviderIssue < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
@@ -2741,6 +2819,7 @@ module Seam
         # - `time_zone_mismatch`
         # - `two_n_device_missing_timezone`
         # - `hub_required_for_additional_capabilities`
+        # - `service_mode`
         # - `provider_issue`
         # - `keynest_unsupported_locker`
         # - `accessory_keypad_setup_required`
@@ -2778,6 +2857,7 @@ module Seam
           "time_zone_mismatch" => TimeZoneMismatch,
           "two_n_device_missing_timezone" => TwoNDeviceMissingTimezone,
           "hub_required_for_additional_capabilities" => HubRequiredForAdditionalCapabilities,
+          "service_mode" => ServiceMode,
           "provider_issue" => ProviderIssue,
           "keynest_unsupported_locker" => KeynestUnsupportedLocker,
           "accessory_keypad_setup_required" => AccessoryKeypadSetupRequired,
@@ -2802,6 +2882,9 @@ module Seam
       # Properties of the device.
       # @return [Properties, nil]
       resource_accessor :properties, Properties
+      # Current setting of the device's primary temperature controller.
+      # @return [TemperatureSetting, nil]
+      resource_accessor :temperature_setting, TemperatureSetting
       # Array of errors associated with the device. Each error object within the array contains two fields: `error_code` and `message`. `error_code` is a string that uniquely identifies the type of error, enabling quick recognition and categorization of the issue. `message` provides a more detailed description of the error, offering insights into the issue and potentially how to rectify it.
       # @return [Array<Errors>]
       resource_list_accessor :errors, Errors
@@ -2820,6 +2903,9 @@ module Seam
       # Indicates whether the lock supports configuring automatic locking.
       # @return [Boolean, nil]
       attr_accessor :can_configure_auto_lock
+      # Indicates whether the device supports controlling its primary target temperature.
+      # @return [Boolean, nil]
+      attr_accessor :can_control_temperature
       # Indicates whether the thermostat supports cooling.
       # @return [Boolean, nil]
       attr_accessor :can_hvac_cool
@@ -2891,6 +2977,9 @@ module Seam
       # - `phone`
       # - `pool`
       attr_accessor :capabilities_supported
+      # IDs of the child devices that belong to this device. Only present when the device has at least one child.
+      # @return [Array<String>]
+      attr_accessor :child_device_ids
       # Carbon dioxide concentration in parts per million, if the device measures it.
       # @return [Float, nil]
       attr_accessor :co2_ppm
@@ -2958,6 +3047,7 @@ module Seam
       # - `cielo_thermostat`
       # - `honeywell_tcc_thermostat`
       # - `nexia_thermostat`
+      # - `mysa_thermostat`
       # - `smartthings_thermostat`
       # - `ios_phone`
       # - `android_phone`
@@ -2969,6 +3059,12 @@ module Seam
       # - `unifi_protect_camera`
       # - `sonos_speaker`
       # - `alertify_sensor`
+      # - `hayward_pool_controller`
+      # - `jandy_pool_controller`
+      # - `pentair_pool_controller`
+      # - `hayward_pool`
+      # - `jandy_pool`
+      # - `pentair_pool`
       attr_accessor :device_type
       # Display name of the device, defaults to nickname (if it is set) or `properties.appearance.name`, otherwise. Enables administrators and users to identify the device easily, especially when there are numerous devices.
       # @return [String]
@@ -2994,6 +3090,12 @@ module Seam
       # Indicates whether the device detects smoking, if the device measures it.
       # @return [Boolean, nil]
       attr_accessor :is_smoking_detected
+      # Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.
+      # @return [Boolean, nil]
+      attr_accessor :is_spa
+      # Indicates whether the water is circulating. Temperature readings are only live while it is circulating. Omitted if the controller does not report it.
+      # @return [Boolean, nil]
+      attr_accessor :is_water_circulating
       # Display wording for the current mold risk, as reported by the provider or derived by Seam. The values are not stable and are only for display; use mold_risk_index for logic.
       # @return [String, nil]
       attr_accessor :mold_display_risk
@@ -3009,9 +3111,15 @@ module Seam
       # Noise level as a Noise Risk Score (NRS), if the device reports one.
       # @return [Float, nil]
       attr_accessor :noise_level_nrs
+      # ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.
+      # @return [String, nil]
+      attr_accessor :parent_device_id
       # Relative humidity, as a value between 0 and 1, inclusive, if the device measures humidity.
       # @return [Float, nil]
       attr_accessor :relative_humidity
+      # Salt level reported by the chlorinator, in parts per million. Omitted if the system has no salt chlorinator.
+      # @return [Float, nil]
+      attr_accessor :salt_ppm
       # IDs of the spaces the device is in.
       # @return [Array<String>]
       attr_accessor :space_ids

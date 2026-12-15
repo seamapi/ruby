@@ -1572,6 +1572,49 @@ module Seam
         date_accessor :created_at
       end
 
+      # Setting the temperature controller mode is pending. The controller has not yet reported the requested state back.
+      class SetTemperatureControllerMode < ActionAttempt
+        class Error < BaseResource
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Type of the error.
+          # @return [String]
+          attr_accessor :type
+        end
+
+        class Result < BaseResource
+        end
+
+        # Error associated with the action.
+        # @return [Error, nil]
+        # Only present when `status` is `error`; `nil` otherwise.
+        resource_accessor :error, Error
+        available_only_for_statuses :error, ["error"]
+        # Result of the action.
+        # @return [Result, nil]
+        # Only present when `status` is `success`; `nil` otherwise.
+        resource_accessor :result, Result
+        available_only_for_statuses :result, ["success"]
+        # ID of the action attempt.
+        # @return [String]
+        attr_accessor :action_attempt_id
+        # Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+        # @return [String]
+        # Known values:
+        # - `SET_TEMPERATURE_CONTROLLER_MODE`
+        attr_accessor :action_type
+        # @return [String]
+        # Known values:
+        # - `success`
+        # - `pending`
+        # - `error`
+        attr_accessor :status
+        # Date and time at which the action attempt was created.
+        # @return [Time]
+        date_accessor :created_at
+      end
+
       class SyncAccessCodes < ActionAttempt
         class Error < BaseResource
           # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
@@ -1907,6 +1950,7 @@ module Seam
       # - `PUSH_THERMOSTAT_PROGRAMS`
       # - `CONFIGURE_AUTO_LOCK`
       # - `CONVERT_ACCESS_CODE_TO_MANAGED`
+      # - `SET_TEMPERATURE_CONTROLLER_MODE`
       # - `SYNC_ACCESS_CODES`
       # - `CREATE_ACCESS_CODE`
       # - `DELETE_ACCESS_CODE`
@@ -1943,6 +1987,7 @@ module Seam
         "PUSH_THERMOSTAT_PROGRAMS" => PushThermostatPrograms,
         "CONFIGURE_AUTO_LOCK" => ConfigureAutoLock,
         "CONVERT_ACCESS_CODE_TO_MANAGED" => ConvertAccessCodeToManaged,
+        "SET_TEMPERATURE_CONTROLLER_MODE" => SetTemperatureControllerMode,
         "SYNC_ACCESS_CODES" => SyncAccessCodes,
         "CREATE_ACCESS_CODE" => CreateAccessCode,
         "DELETE_ACCESS_CODE" => DeleteAccessCode,
