@@ -754,6 +754,21 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+        class ServiceMode < Warnings
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `service_mode`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Indicates a provider-specific issue that may affect device functionality.
         class ProviderIssue < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
@@ -923,6 +938,7 @@ module Seam
         # - `time_zone_mismatch`
         # - `two_n_device_missing_timezone`
         # - `hub_required_for_additional_capabilities`
+        # - `service_mode`
         # - `provider_issue`
         # - `keynest_unsupported_locker`
         # - `accessory_keypad_setup_required`
@@ -960,6 +976,7 @@ module Seam
           "time_zone_mismatch" => TimeZoneMismatch,
           "two_n_device_missing_timezone" => TwoNDeviceMissingTimezone,
           "hub_required_for_additional_capabilities" => HubRequiredForAdditionalCapabilities,
+          "service_mode" => ServiceMode,
           "provider_issue" => ProviderIssue,
           "keynest_unsupported_locker" => KeynestUnsupportedLocker,
           "accessory_keypad_setup_required" => AccessoryKeypadSetupRequired,
@@ -990,6 +1007,9 @@ module Seam
       # Indicates whether the lock supports configuring automatic locking.
       # @return [Boolean, nil]
       attr_accessor :can_configure_auto_lock
+      # Indicates whether the device supports controlling its primary target temperature.
+      # @return [Boolean, nil]
+      attr_accessor :can_control_temperature
       # Indicates whether the thermostat supports cooling.
       # @return [Boolean, nil]
       attr_accessor :can_hvac_cool
@@ -1122,6 +1142,7 @@ module Seam
       # - `cielo_thermostat`
       # - `honeywell_tcc_thermostat`
       # - `nexia_thermostat`
+      # - `mysa_thermostat`
       # - `smartthings_thermostat`
       # - `ios_phone`
       # - `android_phone`
@@ -1133,6 +1154,12 @@ module Seam
       # - `unifi_protect_camera`
       # - `sonos_speaker`
       # - `alertify_sensor`
+      # - `hayward_pool_controller`
+      # - `jandy_pool_controller`
+      # - `pentair_pool_controller`
+      # - `hayward_pool`
+      # - `jandy_pool`
+      # - `pentair_pool`
       attr_accessor :device_type
       # Display name of the device, defaults to nickname (if it is set) or `properties.appearance.name`, otherwise. Enables administrators and users to identify the device easily, especially when there are numerous devices.
       # @return [String]

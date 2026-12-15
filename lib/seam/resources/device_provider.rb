@@ -9,6 +9,9 @@ module Seam
       # Indicates whether the lock supports configuring automatic locking.
       # @return [Boolean, nil]
       attr_accessor :can_configure_auto_lock
+      # Indicates whether the device supports controlling its primary target temperature.
+      # @return [Boolean, nil]
+      attr_accessor :can_control_temperature
       # Indicates whether the thermostat supports cooling.
       # @return [Boolean, nil]
       attr_accessor :can_hvac_cool
@@ -118,6 +121,7 @@ module Seam
       # - `nexia`
       # - `trane_home`
       # - `american_standard_home`
+      # - `mysa`
       # - `first_alert`
       # - `latch`
       # - `akiles`
@@ -177,6 +181,7 @@ module Seam
       # - `noise_sensors`
       # - `access_control_systems`
       # - `cameras`
+      # - `pools`
       # - `connectors`
       attr_accessor :provider_categories
     end

@@ -5878,6 +5878,106 @@ module Seam
         date_accessor :occurred_at
       end
 
+      # A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires once per heating set point. It fires again only after heating is turned off and on again, or the heating set point changes.
+      class PoolTemperatureReachedSetPoint < SeamEvent
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the event.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # The customer key associated with the device, if any.
+        # @return [String, nil]
+        attr_accessor :customer_key
+        # Desired water temperature, in °C, defined by the heating set point of the affected pool or spa.
+        # @return [Float]
+        attr_accessor :desired_temperature_celsius
+        # Desired water temperature, in °F, defined by the heating set point of the affected pool or spa.
+        # @return [Float]
+        attr_accessor :desired_temperature_fahrenheit
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the affected device.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `pool.temperature_reached_set_point`
+        attr_accessor :event_type
+        # Water temperature, in °C, reported by the affected pool or spa.
+        # @return [Float]
+        attr_accessor :temperature_celsius
+        # Water temperature, in °F, reported by the affected pool or spa.
+        # @return [Float]
+        attr_accessor :temperature_fahrenheit
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
+      # The heating mode or heating set point of a pool or spa was changed outside Seam, such as in the manufacturer's app or at the controller. Changes made through `/pools/heat`, `/pools/turn_off`, or a reservation automation do not emit this event.
+      class PoolManuallyAdjusted < SeamEvent
+        # Custom metadata of the connected account, present when connected_account_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :connected_account_custom_metadata
+        # ID of the connected account associated with the event.
+        # @return [String]
+        attr_accessor :connected_account_id
+        # New heating mode of the affected pool or spa. Present only if the mode changed.
+        # @return [String, nil]
+        # Known values:
+        # - `heat`
+        # - `off`
+        attr_accessor :controller_mode
+        # The customer key associated with the device, if any.
+        # @return [String, nil]
+        attr_accessor :customer_key
+        # Custom metadata of the device, present when device_id is provided.
+        # @return [Hash{String => String, Boolean}, nil]
+        attr_accessor :device_custom_metadata
+        # ID of the affected device.
+        # @return [String]
+        attr_accessor :device_id
+        # Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+        # @return [String]
+        attr_accessor :event_description
+        # ID of the event.
+        # @return [String]
+        attr_accessor :event_id
+        # @return [String]
+        # Known values:
+        # - `pool.manually_adjusted`
+        attr_accessor :event_type
+        # New heating set point, in °C, of the affected pool or spa. Present only if the set point changed.
+        # @return [Float, nil]
+        attr_accessor :heating_set_point_celsius
+        # New heating set point, in °F, of the affected pool or spa. Present only if the set point changed.
+        # @return [Float, nil]
+        attr_accessor :heating_set_point_fahrenheit
+        # ID of the workspace associated with the event.
+        # @return [String]
+        attr_accessor :workspace_id
+        # Date and time at which the event was created.
+        # @return [Time]
+        date_accessor :created_at
+        # Date and time at which the event occurred.
+        # @return [Time]
+        date_accessor :occurred_at
+      end
+
       # The name of a device was changed.
       class DeviceNameChanged < SeamEvent
         # Custom metadata of the connected account, present when connected_account_id is provided.
@@ -6280,6 +6380,8 @@ module Seam
       # - `thermostat.temperature_threshold_no_longer_exceeded`
       # - `thermostat.temperature_reached_set_point`
       # - `thermostat.temperature_changed`
+      # - `pool.temperature_reached_set_point`
+      # - `pool.manually_adjusted`
       # - `device.name_changed`
       # - `camera.activated`
       # - `device.doorbell_rang`
@@ -6413,6 +6515,8 @@ module Seam
         "thermostat.temperature_threshold_no_longer_exceeded" => ThermostatTemperatureThresholdNoLongerExceeded,
         "thermostat.temperature_reached_set_point" => ThermostatTemperatureReachedSetPoint,
         "thermostat.temperature_changed" => ThermostatTemperatureChanged,
+        "pool.temperature_reached_set_point" => PoolTemperatureReachedSetPoint,
+        "pool.manually_adjusted" => PoolManuallyAdjusted,
         "device.name_changed" => DeviceNameChanged,
         "camera.activated" => CameraActivated,
         "device.doorbell_rang" => DeviceDoorbellRang,

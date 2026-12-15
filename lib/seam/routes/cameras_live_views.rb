@@ -24,6 +24,8 @@ module Seam
       # Exchanges a WebRTC SDP offer for an SDP answer that starts streaming video from the camera, for a live view session that you created using `/cameras/live_views/create`.
       #
       # Camera live view is in public beta and enabled by default in production and sandbox workspaces. Authenticate with the client session token used to create the live view session.
+      #
+      # Returns a 422 error when the camera's media settings prevent browser playback. Retrying does not help until the camera's settings change. The error type is `camera_has_no_supported_video_codec` when the camera has no H.264 video stream, or `camera_audio_codec_unsupported` when you requested audio and the camera's audio codec cannot be played in a browser. In the second case, you can create a new live view session without audio.
       # @param camera_live_view_session_id [String] ID of the camera live view session.
       # @param sdp_offer [String] WebRTC SDP offer from the viewer, limited to 64 KiB of UTF-8 data.
       # @param token [String] Token returned when the camera live view session was created.
