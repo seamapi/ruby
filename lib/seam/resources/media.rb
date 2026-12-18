@@ -3,6 +3,7 @@
 module Seam
   module Resources
     # Represents a piece of media, such as a video clip or a thumbnail image, that a device captured for an event. Media is in beta.
+    # @deprecated Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.
     class Media < BaseResource
       # MIME type of the media, such as `video/mp4` or `image/jpeg`.
       # @return [String, nil]
