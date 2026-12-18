@@ -403,6 +403,9 @@ module Seam
       # Indicates whether the ACS entrance can be unlocked with mobile key credentials.
       # @return [Boolean, nil]
       attr_accessor :can_unlock_with_mobile_key
+      # Indicates whether the ACS entrance can be unlocked with QR code credentials.
+      # @return [Boolean, nil]
+      attr_accessor :can_unlock_with_qr_code
       # ID of the [connected account](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) associated with the [entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
       # @return [String]
       attr_accessor :connected_account_id

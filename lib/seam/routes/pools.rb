@@ -10,6 +10,10 @@ module Seam
         @defaults = defaults
       end
 
+      def schedules
+        @schedules ||= Seam::Clients::PoolsSchedules.new(client: @client, defaults: @defaults)
+      end
+
       # Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.
       # @param device_id [String] ID of the device for the pool or spa water that you want to heat.
       # @param heating_set_point_celsius [Float, nil] Target water temperature in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.

@@ -288,7 +288,7 @@ module Seam
       # Token of the client session associated with the access method.
       # @return [String, nil]
       attr_accessor :client_session_token
-      # The actual PIN code for code access methods.
+      # The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.
       # @return [String, nil]
       attr_accessor :code
       # ID of the customization profile associated with the access method.
@@ -318,13 +318,14 @@ module Seam
       # Indicates whether the access method is ready to be encoded. This is true when the card has not yet been issued and the access system has received all the access the card needs. While it is false, `pending_mutations` contains `waiting_for_access_on_acs_system`.
       # @return [Boolean, nil]
       attr_accessor :is_ready_for_encoding
-      # Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+      # Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
       # @return [String]
       # Known values:
       # - `code`
       # - `card`
       # - `mobile_key`
       # - `cloud_key`
+      # - `qr_code`
       attr_accessor :mode
       # ID of the Seam workspace associated with the access method.
       # @return [String]

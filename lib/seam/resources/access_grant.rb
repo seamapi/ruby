@@ -118,13 +118,14 @@ module Seam
         # Maximum number of times the instant key can be used. Only applicable when mode is 'mobile_key'. Defaults to 1 if not specified.
         # @return [Integer, nil]
         attr_accessor :instant_key_max_use_count
-        # Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        # Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         # @return [String]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # Date and time at which the requested access method was added to the Access Grant.
         # @return [Time]

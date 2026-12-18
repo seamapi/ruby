@@ -2323,13 +2323,14 @@ module Seam
         # Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
         # @return [Boolean, nil]
         attr_accessor :is_backup_code
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2363,13 +2364,14 @@ module Seam
         # Known values:
         # - `access_method.revoked`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2403,13 +2405,14 @@ module Seam
         # Known values:
         # - `access_method.card_encoding_required`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2446,13 +2449,14 @@ module Seam
         # IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device.
         # @return [Array<String>]
         attr_accessor :failed_to_delete_access_code_ids
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2492,13 +2496,14 @@ module Seam
         # Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
         # @return [Boolean, nil]
         attr_accessor :is_backup_code
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2532,13 +2537,14 @@ module Seam
         # Known values:
         # - `access_method.created`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2572,13 +2578,14 @@ module Seam
         # Known values:
         # - `access_method.delay_in_issuing`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2612,13 +2619,14 @@ module Seam
         # Known values:
         # - `access_method.failed_to_issue`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -2652,13 +2660,14 @@ module Seam
         # Known values:
         # - `access_method.failed_to_delete`
         attr_accessor :event_type
-        # Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        # Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         # @return [String, nil]
         # Known values:
         # - `code`
         # - `card`
         # - `mobile_key`
         # - `cloud_key`
+        # - `qr_code`
         attr_accessor :mode
         # ID of the workspace associated with the event.
         # @return [String]
@@ -6021,6 +6030,12 @@ module Seam
 
       # A camera was activated, for example, by motion detection. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.
       class CameraActivated < SeamEvent
+        # Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        # @return [Boolean, nil]
+        attr_accessor :can_get_clip
+        # Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        # @return [Boolean, nil]
+        attr_accessor :can_get_image
         # Custom metadata of the connected account, present when connected_account_id is provided.
         # @return [Hash{String => String, Boolean}, nil]
         attr_accessor :connected_account_custom_metadata
@@ -6055,15 +6070,18 @@ module Seam
         attr_accessor :event_type
         # URL to a thumbnail image captured at the time of activation.
         # @return [String, nil]
+        # @deprecated Use `/cameras/get_image` with `event_id` instead.
         attr_accessor :image_url
         # Whether motion detection activated the camera, if known.
         # @return [Boolean, nil]
         attr_accessor :is_motion_detected
         # IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
         # @return [Array<String>]
+        # @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.
         attr_accessor :media_ids
         # URL to a short video clip captured at the time of activation.
         # @return [String, nil]
+        # @deprecated Use `/cameras/get_clip` with `event_id` instead.
         attr_accessor :video_url
         # ID of the workspace associated with the event.
         # @return [String]
@@ -6078,6 +6096,12 @@ module Seam
 
       # A doorbell button was pressed on a device. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.
       class DeviceDoorbellRang < SeamEvent
+        # Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        # @return [Boolean, nil]
+        attr_accessor :can_get_clip
+        # Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        # @return [Boolean, nil]
+        attr_accessor :can_get_image
         # Custom metadata of the connected account, present when connected_account_id is provided.
         # @return [Hash{String => String, Boolean}, nil]
         attr_accessor :connected_account_custom_metadata
@@ -6105,12 +6129,15 @@ module Seam
         attr_accessor :event_type
         # URL to a thumbnail image captured at the time the doorbell was pressed.
         # @return [String, nil]
+        # @deprecated Use `/cameras/get_image` with `event_id` instead.
         attr_accessor :image_url
         # IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
         # @return [Array<String>]
+        # @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.
         attr_accessor :media_ids
         # URL to a short video clip captured at the time the doorbell was pressed.
         # @return [String, nil]
+        # @deprecated Use `/cameras/get_clip` with `event_id` instead.
         attr_accessor :video_url
         # ID of the workspace associated with the event.
         # @return [String]

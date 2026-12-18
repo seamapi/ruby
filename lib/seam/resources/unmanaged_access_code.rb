@@ -43,7 +43,7 @@ module Seam
 
       # Known `error_code` values load as subclasses; unknown values remain Errors instances for forward compatibility.
       class Errors < BaseResource
-        # Indicates a provider-specific issue that prevents the access code from being set or managed. Check the error message for details.
+        # Indicates an issue with the device provider that prevents Seam from setting or managing the access code. Seam sets this error only when it knows the cause. The error message describes the cause and what to do.
         class ProviderIssue < Errors
           # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
           # @return [String]
@@ -848,7 +848,7 @@ module Seam
           date_accessor :device_unreachable_since
         end
 
-        # An unknown issue occurred with the access code.
+        # Indicates that the device provider returned an error that Seam does not recognize, so Seam cannot name the cause. Appears only when an operation on the access code is also delayed or has failed.
         class UnknownIssueWithAccessCode < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
           # @return [String]

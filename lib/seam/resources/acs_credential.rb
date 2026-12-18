@@ -251,13 +251,14 @@ module Seam
       # Warnings associated with the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).
       # @return [Array<Warnings>]
       resource_list_accessor :warnings, Warnings
-      # Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+      # Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
       # @return [String]
       # Known values:
       # - `code`
       # - `card`
       # - `mobile_key`
       # - `cloud_key`
+      # - `qr_code`
       attr_accessor :access_method
       # ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).
       # @return [String]
