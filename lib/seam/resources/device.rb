@@ -820,6 +820,9 @@ module Seam
         end
 
         class HikvisionCameraMetadata < BaseResource
+          # Name given to the camera when it was connected to Seam.
+          # @return [String, nil]
+          attr_accessor :camera_name
           # Device name configured on the camera.
           # @return [String, nil]
           attr_accessor :device_name

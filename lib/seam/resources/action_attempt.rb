@@ -1247,6 +1247,61 @@ module Seam
         date_accessor :created_at
       end
 
+      # Getting the QR code of an access method is pending.
+      class GetQrCode < ActionAttempt
+        class Error < BaseResource
+          # Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Error type to indicate that the QR code cannot be shown. The access method is not issued yet or was revoked, its Access Grant has ended, or the QR code that this action attempt returned has expired.
+          # @return [String]
+          # Known values:
+          # - `uncategorized_error`
+          # - `action_attempt_expired`
+          # - `qr_code_unavailable`
+          attr_accessor :type
+        end
+
+        class Result < BaseResource
+          # ID of the access method that the QR code belongs to.
+          # @return [String]
+          attr_accessor :access_method_id
+          # QR code as SVG markup, black on white, with a logo in the middle. Anyone who has it can open the door. Returned when you get the action attempt, for at most 10 minutes after it succeeds. Omitted when you list action attempts.
+          # @return [String, nil]
+          attr_accessor :svg
+          # Date and time at which the QR code stops working. Request a new QR code shortly before then. Omitted when the QR code does not change, in which case you can print or email it.
+          # @return [Time, nil]
+          date_accessor :expires_at
+        end
+
+        # @return [Error, nil]
+        # Only present when `status` is `error`; `nil` otherwise.
+        resource_accessor :error, Error
+        available_only_for_statuses :error, ["error"]
+        # Result of getting the QR code of an access method.
+        # @return [Result, nil]
+        # Only present when `status` is `success`; `nil` otherwise.
+        resource_accessor :result, Result
+        available_only_for_statuses :result, ["success"]
+        # ID of the action attempt.
+        # @return [String]
+        attr_accessor :action_attempt_id
+        # Action attempt to track the status of getting the current QR code of an access method.
+        # @return [String]
+        # Known values:
+        # - `GET_QR_CODE`
+        attr_accessor :action_type
+        # @return [String]
+        # Known values:
+        # - `success`
+        # - `pending`
+        # - `error`
+        attr_accessor :status
+        # Date and time at which the action attempt was created.
+        # @return [Time]
+        date_accessor :created_at
+      end
+
       # Resetting a sandbox workspace is pending.
       class ResetSandboxWorkspace < ActionAttempt
         class Error < BaseResource
@@ -2047,6 +2102,7 @@ module Seam
       # - `ENCODE_CREDENTIAL`
       # - `SCAN_TO_ASSIGN_CREDENTIAL`
       # - `ASSIGN_CREDENTIAL`
+      # - `GET_QR_CODE`
       # - `RESET_SANDBOX_WORKSPACE`
       # - `SET_FAN_MODE`
       # - `SET_HVAC_MODE`
@@ -2086,6 +2142,7 @@ module Seam
         "ENCODE_CREDENTIAL" => EncodeCredential,
         "SCAN_TO_ASSIGN_CREDENTIAL" => ScanToAssignCredential,
         "ASSIGN_CREDENTIAL" => AssignCredential,
+        "GET_QR_CODE" => GetQrCode,
         "RESET_SANDBOX_WORKSPACE" => ResetSandboxWorkspace,
         "SET_FAN_MODE" => SetFanMode,
         "SET_HVAC_MODE" => SetHvacMode,

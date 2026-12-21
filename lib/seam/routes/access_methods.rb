@@ -65,6 +65,17 @@ module Seam
         Seam::Resources::AccessMethod.from_http_response(res, "access_method", "/access_methods/get")
       end
 
+      # Gets the current QR code of a specified `qr_code` access method. Returns an [action attempt](https://www.seam.co/docs/core-concepts/action-attempts) whose result contains the QR code as an SVG image.
+      # @param access_method_id [String] ID of the `qr_code` access method whose QR code to get.
+      # @return [Seam::Resources::ActionAttempt] OK
+      def get_qr_code(access_method_id:, wait_for_action_attempt: nil)
+        res = @client.post("/access_methods/get_qr_code", {access_method_id: access_method_id}.compact)
+
+        wait_for_action_attempt = wait_for_action_attempt.nil? ? @defaults.wait_for_action_attempt : wait_for_action_attempt
+
+        Seam::ActionAttemptResolver.resolve(Seam::Resources::ActionAttempt.from_http_response(res, "action_attempt", "/access_methods/get_qr_code"), @client, wait_for_action_attempt)
+      end
+
       # Gets all related resources for one or more Access Methods.
       # @param access_method_ids [Array<String>] IDs of the access methods that you want to get along with their related resources.
       # @param exclude [Array<String>, nil]

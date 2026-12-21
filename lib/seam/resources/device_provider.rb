@@ -161,7 +161,7 @@ module Seam
       # - `hayward_omnilogic`
       # - `jandy_iaqualink`
       # - `pentair_intellicenter`
-      # - `hikvision`
+      # - `hikvision_terminal`
       # - `hikvision_camera`
       # - `tuya`
       attr_accessor :device_provider_name
