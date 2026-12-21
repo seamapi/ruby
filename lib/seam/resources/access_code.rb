@@ -724,43 +724,6 @@ module Seam
           date_accessor :created_at
         end
 
-        # Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.
-        class ExternalModificationInEffect < Warnings
-          class ModifiedFields < BaseResource
-            # The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).
-            # @return [String]
-            attr_accessor :field
-            # The previous value of the field.
-            # @return [String, nil]
-            attr_accessor :from
-            # The new value of the field.
-            # @return [String, nil]
-            attr_accessor :to
-          end
-
-          # List of fields that were changed externally, with their previous and new values.
-          # @return [Array<ModifiedFields>]
-          resource_list_accessor :modified_fields, ModifiedFields
-          # Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
-          # @return [String, nil]
-          # Known values:
-          # - `modified`
-          # - `removed`
-          # - `deactivated`
-          attr_accessor :change_type
-          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-          # @return [String]
-          attr_accessor :message
-          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-          # @return [String]
-          # Known values:
-          # - `external_modification_in_effect`
-          attr_accessor :warning_code
-          # Date and time at which Seam created the warning.
-          # @return [Time, nil]
-          date_accessor :created_at
-        end
-
         # Delay in setting code on device.
         class DelayInSettingOnDevice < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
@@ -922,7 +885,6 @@ module Seam
         # Known values:
         # - `code_rotates_periodically`
         # - `time_frame_adjusted_for_unknown_time_zone`
-        # - `external_modification_in_effect`
         # - `delay_in_setting_on_device`
         # - `delay_in_removing_from_device`
         # - `delay_in_issuing`
@@ -941,7 +903,6 @@ module Seam
         discriminated_by :warning_code, {
           "code_rotates_periodically" => CodeRotatesPeriodically,
           "time_frame_adjusted_for_unknown_time_zone" => TimeFrameAdjustedForUnknownTimeZone,
-          "external_modification_in_effect" => ExternalModificationInEffect,
           "delay_in_setting_on_device" => DelayInSettingOnDevice,
           "delay_in_removing_from_device" => DelayInRemovingFromDevice,
           "delay_in_issuing" => DelayInIssuing,
