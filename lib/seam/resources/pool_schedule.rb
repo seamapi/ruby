@@ -49,7 +49,7 @@ module Seam
 
       # Known `warning_code` values load as subclasses; unknown values remain Warnings instances for forward compatibility.
       class Warnings < BaseResource
-        # Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Seam never starts pumps; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
+        # Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
         class WaterNotCirculating < Warnings
           # Detailed description of the issue. Provides insights into the issue and potentially how to rectify it.
           # @return [String]
