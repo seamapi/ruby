@@ -163,6 +163,7 @@ module Seam
       # - `pentair_intellicenter`
       # - `hikvision_terminal`
       # - `hikvision_camera`
+      # - `hikvision_nvr`
       # - `tuya`
       attr_accessor :device_provider_name
       # Display name for the device provider.
