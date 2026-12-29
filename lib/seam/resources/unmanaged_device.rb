@@ -769,6 +769,21 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.
+        class WaterNotCirculating < Warnings
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `water_not_circulating`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Indicates a provider-specific issue that may affect device functionality.
         class ProviderIssue < Warnings
           # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
@@ -939,6 +954,7 @@ module Seam
         # - `two_n_device_missing_timezone`
         # - `hub_required_for_additional_capabilities`
         # - `service_mode`
+        # - `water_not_circulating`
         # - `provider_issue`
         # - `keynest_unsupported_locker`
         # - `accessory_keypad_setup_required`
@@ -977,6 +993,7 @@ module Seam
           "two_n_device_missing_timezone" => TwoNDeviceMissingTimezone,
           "hub_required_for_additional_capabilities" => HubRequiredForAdditionalCapabilities,
           "service_mode" => ServiceMode,
+          "water_not_circulating" => WaterNotCirculating,
           "provider_issue" => ProviderIssue,
           "keynest_unsupported_locker" => KeynestUnsupportedLocker,
           "accessory_keypad_setup_required" => AccessoryKeypadSetupRequired,
@@ -1151,6 +1168,7 @@ module Seam
       # - `arlo_camera`
       # - `reolink_camera`
       # - `hikvision_camera`
+      # - `hikvision_nvr_camera`
       # - `unifi_protect_camera`
       # - `sonos_speaker`
       # - `alertify_sensor`

@@ -274,6 +274,21 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that the provider accepts the connected account's credentials but denies Seam's requests for the account's resources, so Seam cannot sync the account's devices and other resources. The warning message gives the details. Seam removes this warning after the next successful sync.
+        class ProviderAccessDenied < Warnings
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `provider_access_denied`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
         # @return [String]
         attr_accessor :message
@@ -287,6 +302,7 @@ module Seam
         # - `being_deleted`
         # - `provider_service_unavailable`
         # - `setup_required`
+        # - `provider_access_denied`
         attr_accessor :warning_code
         # Date and time at which Seam created the warning.
         # @return [Time]
@@ -299,7 +315,8 @@ module Seam
           "account_reauthorization_requested" => AccountReauthorizationRequested,
           "being_deleted" => BeingDeleted,
           "provider_service_unavailable" => ProviderServiceUnavailable,
-          "setup_required" => SetupRequired
+          "setup_required" => SetupRequired,
+          "provider_access_denied" => ProviderAccessDenied
         }.freeze
       end
 
