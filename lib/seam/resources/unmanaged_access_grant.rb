@@ -196,24 +196,6 @@ module Seam
           date_accessor :created_at
         end
 
-        # Indicates that the access times for this [access grant](https://www.seam.co/docs/use-cases/granting-access) are being updated.
-        class UpdatingAccessTimes < Warnings
-          # IDs of the access methods being updated.
-          # @return [Array<String>]
-          attr_accessor :access_method_ids
-          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-          # @return [String]
-          attr_accessor :message
-          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-          # @return [String]
-          # Known values:
-          # - `updating_access_times`
-          attr_accessor :warning_code
-          # Date and time at which Seam created the warning.
-          # @return [Time]
-          date_accessor :created_at
-        end
-
         # Indicates that the requested PIN code could not be used, so a different code was assigned. For example, the code was already in use on a device, or the access system rejected it because it did not meet its PIN rules.
         class RequestedCodeUnavailable < Warnings
           # ID of the access method whose requested code was unavailable. Present when an access system, such as Salto KS, assigned a different code.
@@ -317,6 +299,24 @@ module Seam
           date_accessor :created_at
         end
 
+        # Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an `access_not_provisioned` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.
+        class CredentialCapacityReached < Warnings
+          # ID of the access method that Seam cannot issue.
+          # @return [String]
+          attr_accessor :access_method_id
+          # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+          # @return [String]
+          attr_accessor :message
+          # Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+          # @return [String]
+          # Known values:
+          # - `credential_capacity_reached`
+          attr_accessor :warning_code
+          # Date and time at which Seam created the warning.
+          # @return [Time]
+          date_accessor :created_at
+        end
+
         # Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
         # @return [String]
         attr_accessor :message
@@ -326,12 +326,12 @@ module Seam
         # - `being_deleted`
         # - `underprovisioned_access`
         # - `overprovisioned_access`
-        # - `updating_access_times`
         # - `requested_code_unavailable`
         # - `device_does_not_support_access_codes`
         # - `device_time_constraints_violated`
         # - `access_revoked`
         # - `mobile_key_withheld`
+        # - `credential_capacity_reached`
         attr_accessor :warning_code
         # Date and time at which Seam created the warning.
         # @return [Time]
@@ -341,12 +341,12 @@ module Seam
           "being_deleted" => BeingDeleted,
           "underprovisioned_access" => UnderprovisionedAccess,
           "overprovisioned_access" => OverprovisionedAccess,
-          "updating_access_times" => UpdatingAccessTimes,
           "requested_code_unavailable" => RequestedCodeUnavailable,
           "device_does_not_support_access_codes" => DeviceDoesNotSupportAccessCodes,
           "device_time_constraints_violated" => DeviceTimeConstraintsViolated,
           "access_revoked" => AccessRevoked,
-          "mobile_key_withheld" => MobileKeyWithheld
+          "mobile_key_withheld" => MobileKeyWithheld,
+          "credential_capacity_reached" => CredentialCapacityReached
         }.freeze
       end
 

@@ -431,7 +431,7 @@ module Seam
             # Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type.
             # @return [String]
             attr_accessor :display_name
-            # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+            # Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
             # @return [String, nil]
             attr_accessor :ends_at
             # Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`.
@@ -472,7 +472,7 @@ module Seam
             # ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).
             # @return [String, nil]
             attr_accessor :parent_acs_credential_id
-            # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+            # Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
             # @return [String, nil]
             attr_accessor :starts_at
             # ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs.
@@ -714,7 +714,7 @@ module Seam
           # Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type.
           # @return [String]
           attr_accessor :display_name
-          # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+          # Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
           # @return [String, nil]
           attr_accessor :ends_at
           # Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`.
@@ -755,7 +755,7 @@ module Seam
           # ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).
           # @return [String, nil]
           attr_accessor :parent_acs_credential_id
-          # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+          # Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
           # @return [String, nil]
           attr_accessor :starts_at
           # ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs.
@@ -961,7 +961,7 @@ module Seam
           # Display name that corresponds to the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type.
           # @return [String]
           attr_accessor :display_name
-          # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+          # Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
           # @return [String, nil]
           attr_accessor :ends_at
           # Brand-specific terminology for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) type. Supported values: `pti_card`, `brivo_credential`, `hid_credential`, `visionline_card`.
@@ -1003,7 +1003,7 @@ module Seam
           # ID of the parent [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).
           # @return [String, nil]
           attr_accessor :parent_acs_credential_id
-          # Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+          # Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's `starts_at` and `ends_at` decide when access starts and ends.
           # @return [String, nil]
           attr_accessor :starts_at
           # ID of the [user identity](https://www.seam.co/docs/api/user_identities/object) to whom the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) belongs.
@@ -1132,7 +1132,6 @@ module Seam
             # @return [String]
             # Known values:
             # - `being_deleted`
-            # - `updating_access_times`
             # - `pulled_backup_access_code`
             # - `delay_in_issuing`
             # - `user_identity_missing_email_address`
