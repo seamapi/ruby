@@ -6,7 +6,7 @@ module Seam
     class PoolSchedule < BaseResource
       # Known `error_code` values load as subclasses; unknown values remain Errors instances for forward compatibility.
       class Errors < BaseResource
-        # Indicates that the pool schedule's set point is outside the range the pool or spa now accepts, so Seam will not heat to it. Update the schedule to a set point within the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` range.
+        # Indicates that the pool schedule's set point is outside the range the pool or spa now accepts, so Seam will not heat to it. Update the schedule to a set point within the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` range. If a reservation automation created the schedule, change the set point in the automation instead.
         class HeatingSetPointOutOfRange < Errors
           # Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
           # @return [String]

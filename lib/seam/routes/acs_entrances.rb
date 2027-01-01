@@ -19,17 +19,6 @@ module Seam
         Seam::Resources::AcsEntrance.from_http_response(res, "acs_entrance", "/acs/entrances/get")
       end
 
-      # Grants a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) access to a specified [access system entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
-      # @param acs_entrance_id [String] ID of the entrance to which you want to grant an access system user access.
-      # @param acs_user_id [String, nil] ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-      # @param user_identity_id [String, nil] ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same `email_address` or `phone_number` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-      # @return [nil] OK
-      def grant_access(acs_entrance_id:, acs_user_id: nil, user_identity_id: nil)
-        @client.post("/acs/entrances/grant_access", {acs_entrance_id: acs_entrance_id, acs_user_id: acs_user_id, user_identity_id: user_identity_id}.compact)
-
-        nil
-      end
-
       # Returns a list of all [access system entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
       # @param access_method_id [String, nil] ID of the access method for which you want to retrieve all entrances to which it grants access.
       # @param acs_credential_id [String, nil] ID of the credential for which you want to retrieve all entrances.

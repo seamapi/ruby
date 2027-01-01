@@ -22,7 +22,7 @@ module Seam
         Seam::Resources::PoolSchedule.from_http_response(res, "pool_schedule", "/pools/schedules/create")
       end
 
-      # Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created.
+      # Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be deleted.
       # @param pool_schedule_id [String] ID of the pool schedule that you want to delete.
       # @return [nil] OK
       def delete(pool_schedule_id:)
@@ -52,7 +52,7 @@ module Seam
         Seam::Resources::PoolSchedule.list_from_http_response(res, "pool_schedules", "/pools/schedules/list")
       end
 
-      # Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created.
+      # Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be updated.
       # @param pool_schedule_id [String] ID of the pool schedule that you want to update.
       # @param ends_at [String, nil] Date and time at which Seam stops heating for this schedule, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
       # @param name [String, nil] Name of the pool schedule.
