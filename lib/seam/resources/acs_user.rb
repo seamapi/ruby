@@ -137,6 +137,9 @@ module Seam
           # Previous credential ID.
           # @return [String, nil]
           attr_accessor :acs_credential_id
+          # Old entrance ID.
+          # @return [String, nil]
+          attr_accessor :acs_entrance_id
           # Email address of the access system user.
           # @return [String, nil]
           attr_accessor :email_address
@@ -163,6 +166,9 @@ module Seam
           # New credential ID.
           # @return [String, nil]
           attr_accessor :acs_credential_id
+          # New entrance ID.
+          # @return [String, nil]
+          attr_accessor :acs_entrance_id
           # Email address of the access system user.
           # @return [String, nil]
           attr_accessor :email_address
